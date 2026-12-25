@@ -1,0 +1,18 @@
+lowrank 0 {'lr': 0.007689716275720498, 'weight_decay': 0.020285511255286125, 'head_init_mult': 0.35904513037790453} {'acc': 84.32, 'train_seconds': 207.8132465279923, 'diverged': False, 'final_loss': 0.30583494901657104}
+lowrank 1 {'lr': 0.0034017655200905255, 'weight_decay': 0.008754598193236839, 'head_init_mult': 1.560148495589424} {'acc': 82.32, 'train_seconds': 206.29508274700493, 'diverged': False, 'final_loss': 0.3609026372432709}
+lowrank 2 {'lr': 0.001273881053200285, 'weight_decay': 6.62977378461913e-05, 'head_init_mult': 0.9441853887161086} {'acc': 79.54, 'train_seconds': 206.6131141090009, 'diverged': False, 'final_loss': 0.47061869502067566}
+lowrank 3 {'lr': 0.004266483928106447, 'weight_decay': 0.022690331035934888, 'head_init_mult': 1.9109787365355606} {'acc': 83.2, 'train_seconds': 206.07837594600278, 'diverged': False, 'final_loss': 0.3405672013759613}
+lowrank 4 {'lr': 0.009407531135409064, 'weight_decay': 0.017133952801582045, 'head_init_mult': 0.7508148534272938} {'acc': 84.28, 'train_seconds': 205.83053538101376, 'diverged': False, 'final_loss': 0.272365927696228}
+lowrank 5 {'lr': 0.006529171826190212, 'weight_decay': 6.76114230854508e-05, 'head_init_mult': 0.8031396451480834} {'acc': 83.9, 'train_seconds': 206.0927973009966, 'diverged': False, 'final_loss': 0.2601200342178345}
+lowrank 6 {'lr': 0.006654641823311101, 'weight_decay': 0.0008597973182489636, 'head_init_mult': 0.2787155872062268} {'acc': 83.44, 'train_seconds': 205.95936468199943, 'diverged': False, 'final_loss': 0.30393004417419434}
+lowrank 7 {'lr': 0.00047705917985441435, 'weight_decay': 0.04652537330814996, 'head_init_mult': 0.8889240542855241} {'acc': 76.2, 'train_seconds': 206.59991901500325, 'diverged': False, 'final_loss': 0.5678575038909912}
+lowrank 8 {'lr': 0.007612922632579383, 'weight_decay': 0.0004588195938514718, 'head_init_mult': 0.15892358342596405} {'acc': 83.36, 'train_seconds': 205.96615862300678, 'diverged': False, 'final_loss': 0.3488613963127136}
+lowrank 9 {'lr': 0.0006881977053424766, 'weight_decay': 0.020910057604946176, 'head_init_mult': 1.0408825742021255} {'acc': 77.6, 'train_seconds': 206.63037375200656, 'diverged': False, 'final_loss': 0.5293813943862915}
+lowrank 10 {'lr': 0.003720990559479676, 'weight_decay': 0.0002602993761540329, 'head_init_mult': 0.155821488576768} {'acc': 82.82, 'train_seconds': 206.05030882998835, 'diverged': False, 'final_loss': 0.35528597235679626}
+lowrank 11 {'lr': 0.0024116867737232622, 'weight_decay': 0.003908896670404667, 'head_init_mult': 0.16097563025172518} {'acc': 80.94, 'train_seconds': 206.38179644900083, 'diverged': False, 'final_loss': 0.43304502964019775}
+lowrank confirm 0 1001 84.78
+lowrank confirm 0 1002 85.68
+lowrank confirm 4 1001 84.38
+lowrank confirm 4 1002 85.4
+lowrank confirm 5 1001 83.76
+lowrank confirm 5 1002 84.64

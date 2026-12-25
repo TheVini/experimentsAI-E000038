@@ -1,0 +1,6 @@
+arm: monarch
+head_init_mult: 0.18416493564130565
+lr: 0.008728863951459352
+val_acc_mean3: 89.25333333333333
+val_acc_seed1000: 89.08
+weight_decay: 0.04085686847934273

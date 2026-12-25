@@ -1,0 +1,10 @@
+monarch 0 {'acc': 89.46, 'train_seconds': 233.035070782993, 'diverged': False, 'final_loss': 0.11620838940143585}
+monarch 1 {'acc': 89.45, 'train_seconds': 170.15809654600162, 'diverged': False, 'final_loss': 0.15916240215301514}
+monarch 2 {'acc': 89.6, 'train_seconds': 232.1488507460017, 'diverged': False, 'final_loss': 0.14951209723949432}
+monarch 3 {'acc': 89.7, 'train_seconds': 232.27015886400477, 'diverged': False, 'final_loss': 0.17762668430805206}
+monarch 4 {'acc': 89.51, 'train_seconds': 232.07959395099897, 'diverged': False, 'final_loss': 0.10335035622119904}
+monarch 5 {'acc': 89.24, 'train_seconds': 231.99243028499768, 'diverged': False, 'final_loss': 0.16266073286533356}
+monarch 6 {'acc': 88.98, 'train_seconds': 232.03012088598916, 'diverged': False, 'final_loss': 0.138401597738266}
+monarch 7 {'acc': 89.56, 'train_seconds': 232.21969858999364, 'diverged': False, 'final_loss': 0.11354763060808182}
+monarch 8 {'acc': 89.47, 'train_seconds': 233.1757536699879, 'diverged': False, 'final_loss': 0.12445564568042755}
+monarch 9 {'acc': 89.14, 'train_seconds': 232.26431153899466, 'diverged': False, 'final_loss': 0.126095712184906}

@@ -1,0 +1,170 @@
+id: E000038
+title: Low-rank plus Walsh-Hadamard head against Walsh-Hadamard, low-rank, Monarch and dense heads on CIFAR-10
+slug: lowrank-plus-hadamard-head
+status: concluded
+derived_from: E000013
+techniques:
+- Walsh-Hadamard layer
+- low-rank layer
+- Monarch layer
+- structured sum (WHT + rank-1)
+- independent tuning draws
+- equivalence testing (TOST)
+references:
+- title: Fast Walsh-Hadamard Transform and Smooth-Thresholding Based Binary Layers in Deep Neural Networks (arXiv:2104.07085),
+    found in the 2026-12-25 search
+  url: https://arxiv.org/abs/2104.07085
+  reason: Hadamard layers replace 1x1 convolutions with an accuracy loss on CIFAR-10; no low-rank term
+- title: Low-Rank+Sparse Tensor Compression for Neural Networks (arXiv:2111.01697), found in the 2026-12-25 search
+  url: https://arxiv.org/abs/2111.01697
+  reason: additive low-rank plus sparse weights beat either alone; sparse, not Hadamard
+- title: 'Qiu et al. Compute Better Spent: Replacing Dense Layers with Structured Matrices (arXiv:2406.06248), found in the
+    2026-12-25 search'
+  url: https://arxiv.org/abs/2406.06248
+  reason: structured layers (Monarch, low-rank) and their tuning needs
+- title: E000002, E000013 and E000031 (this repository)
+  url: https://github.com/TheVini/experimentsAI-E000031
+  reason: 'parents: Walsh-Hadamard head and low-rank control at full CIFAR-10 size'
+fields:
+- efficient neural networks
+- structured matrices
+hypothesis:
+  h1: On CIFAR-10 with a shared convolutional trunk and a 2-layer head of width 256, adding a rank-1 low-rank term to the
+    Walsh-Hadamard head (D2 H D1 + B A, 2944 head parameters) changes the mean test accuracy by at least 1.0 percentage point
+    relative to the Walsh-Hadamard head alone, and changes it by at least 1.0 pp relative to a rank-3 low-rank head with about
+    the same parameters (3200); two-sided Welch, Holm over the 2 comparisons, each arm tuned with 12 independent 30-epoch
+    trials.
+  h0: Each difference is equivalent within +-1.0 pp (TOST, alpha 0.05); comparisons that are neither a difference nor equivalent
+    are reported as inconclusive.
+  preregistered_on: '2026-12-25'
+  preregistered_commit: a202a88
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- Walsh-Hadamard
+- low-rank
+- Monarch
+- structured heads
+pros:
+- 'Pre-registered, matched-size comparison with 10 seeds per arm and independent tuning: the WHT + rank-1 head beats the rank-3
+  low-rank head by 3.92 pp (CI [+3.68, +4.16], d 16.2, Holm p < 0.0001) with 8% fewer head parameters (2 944 against 3 200),
+  so the gain is not explained by head size'
+- 'Equivalence shown between WHT + rank-1 and WHT within +-1.0 pp (TOST p = 0.0005): a rank-1 term does not close the gap
+  to dense (+0.60 pp, with the WHT-only head 1.72 pp below dense and the sum 1.12 pp below)'
+- 0 of 100 final runs and 0 of 60 tuning trials diverged; the Monarch head is within 0.26 pp of the dense head (exploratory),
+  which bounds what a structured head can reach in this trunk
+cons:
+- 'The 3.92 pp advantage over the low-rank head mostly reflects how weak a rank-3 head is (it is 5.04 pp below dense), not
+  a large merit of the Hadamard term: the comparison does not separate the contributions of the WHT part and the rank-1 part'
+- The rank-1 term adds only +0.60 pp to the WHT head, below the pre-registered 1.0 pp margin and below the expected size;
+  the WHT + rank-1 head remains 1.12 pp below the dense head
+- The best learning rates of four of the five arms (0.0064 to 0.0087) are in the top 12% of the searched range (maximum 0.01),
+  so the structured heads may be under-tuned; one dataset, one trunk, 30 epochs
+potential_benefits: Says that if a head must have about 3 000 parameters, a fixed Walsh-Hadamard transform with a rank-1 correction
+  is a much better choice than a rank-3 factorized layer on CIFAR-10, and that adding a rank-1 correction to a WHT head is
+  not worth much
+conclusion: 'H1 is supported through the comparison with the pure low-rank head, not through the comparison with the WHT head.
+  At matched head size (2 944 against 3 200 parameters) the WHT + rank-1 head is +3.92 pp better than the rank-3 low-rank
+  head (95% CI [+3.68, +4.16], Cohen''s d 16.2, Holm p < 0.0001, verdict difference): 88.55% against 84.63%. Adding the rank-1
+  term to the WHT head gives +0.60 pp (CI [+0.39, +0.80], Holm p < 0.0001) and is classified equivalent within +-1.0 pp (TOST
+  p = 0.0005), so the pre-registered expectation of about +1 pp is not met. Exploratory: the dense head is still better than
+  the WHT + rank-1 head (-1.12 pp, CI [-1.29, -0.94]) and the WHT head (-1.72 pp); the Monarch head with 8 448 parameters
+  per layer is within 0.26 pp of dense (89.41% against 89.67%). No run diverged. All numbers are for one convolutional trunk
+  on CIFAR-10 with 10 seeds per arm.'
+abstract: Walsh-Hadamard (WHT) heads have about a thousand parameters per layer but trail a dense head by about 1 pp on CIFAR-10.
+  We test whether adding a rank-1 term to the WHT layer (2 944 head parameters) closes the gap or beats a pure rank-3 low-rank
+  head with 3 200 parameters, in a shared convolutional trunk trained for 30 epochs (10 seeds per arm, 12 independent tuning
+  trials per arm). The WHT + rank-1 head beats the low-rank head by 3.92 pp (95% CI [+3.68, +4.16], Holm p < 0.0001) and is
+  equivalent within 1 pp to the WHT-only head (+0.60 pp, TOST p = 0.0005); it stays 1.12 pp below the dense head, while a
+  Monarch head with 8 448 parameters per layer is within 0.26 pp of it. The result is limited to one dataset and one trunk.
+concluded_on: '2026-12-25'
+findings:
+- id: F-140
+  kind: positive
+  statement: 'At matched head size (2 944 against 3 200 parameters), a Walsh-Hadamard layer plus a rank-1 term gives 88.55
+    +- 0.12% test accuracy against 84.63 +- 0.32% for a rank-3 low-rank head on CIFAR-10 (10 seeds, 30 epochs, 12 independent
+    tuning trials per arm): +3.92 pp (95% CI [+3.68, +4.16], d 16.2, Holm p < 0.0001); the low-rank head is also 5.04 pp below
+    the dense head.'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+- id: F-141
+  kind: 'null'
+  statement: 'Adding a rank-1 term to the Walsh-Hadamard head (88.55% against 87.95%, 10 seeds) changes accuracy by +0.60
+    pp (95% CI [+0.39, +0.80], Holm p < 0.0001), classified equivalent within +-1.0 pp (TOST p = 0.0005): the pre-registered
+    expectation of about +1 pp is not met and the rank-1 term does not close the gap to the dense head (-1.12 pp).'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+- id: F-142
+  kind: mixed
+  statement: 'Exploratory (uncorrected): against the dense head (89.67%), the Monarch head with 8 448 parameters per layer
+    is -0.26 pp (CI [-0.47, -0.05], TOST p < 0.0001, equivalent within 1 pp), the WHT + rank-1 head -1.12 pp, the WHT head
+    -1.72 pp and the rank-3 low-rank head -5.04 pp; the structured heads'' best learning rates are near the top of the searched
+    range.'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+ers:
+  conclusion:
+    date: '2026-12-25'
+    N: 2.5
+    E: 3.5
+    R: 3.0
+    trl: 3
+    A: 1.0
+    C: 2.5
+    justification:
+      N: 'Walsh-Hadamard layers replace 1x1 convolutions with a CIFAR-10 accuracy loss and no low-rank term (2104.07085) and
+        low-rank plus sparse tensor compression is a known family (2111.01697), but the two 2026-12-25 searches (snippet-level)
+        found no paper adding a low-rank term to a Walsh-Hadamard layer: a combination not found, built from two known families
+        in a classifier head.'
+      E: 10 seeds per arm, independent 12-trial tuning per arm and 3 tuning seeds; the matched comparison is +3.92 pp (d 16.2,
+        Holm p < 0.0001) and the other confirmatory comparison is shown equivalent (+0.60 pp, TOST p = 0.0005); scored 3.5
+        because both verdicts are clear-cut, but it holds for one dataset and one trunk.
+      R: Pinned uv.lock, committed code, plan pushed before the first tuning run (commit a202a88); one-command script; CIFAR-10
+        downloads automatically; 7.2 h of summed run time (about 2.8 h wall) on one consumer GPU, three parallel groups; no
+        clean-clone run and no third-party reproduction.
+      T: 'TRL 3: laboratory comparison on CIFAR-10 with a small CNN; no application.'
+      A: 'Practical gain: narrow; at about 3 000 head parameters the WHT + rank-1 head is 3.9 pp better than a low-rank head
+        but 1.1 pp below a dense head, so it is a usable small head only where head size matters, not a general improvement.'
+      C: Structured and low-rank layers, and efficient adapters, are an active topic (several 2025-2026 papers in the searches);
+        Walsh-Hadamard heads are a niche inside it.
+    search_queries:
+    - low-rank plus diagonal structured matrix layer Walsh-Hadamard transform neural network compared to Monarch low-rank
+      parameter-efficient
+    - low-rank plus diagonal structured weight matrix sum of low-rank and sparse or Hadamard parameterization efficiency
+  last_commit:
+    date: '2026-12-25'
+    N: 2.5
+    E: 3.5
+    R: 3.0
+    trl: 3
+    A: 1.0
+    C: 2.5
+    justification:
+      N: 'Walsh-Hadamard layers replace 1x1 convolutions with a CIFAR-10 accuracy loss and no low-rank term (2104.07085) and
+        low-rank plus sparse tensor compression is a known family (2111.01697), but the two 2026-12-25 searches (snippet-level)
+        found no paper adding a low-rank term to a Walsh-Hadamard layer: a combination not found, built from two known families
+        in a classifier head.'
+      E: 10 seeds per arm, independent 12-trial tuning per arm and 3 tuning seeds; the matched comparison is +3.92 pp (d 16.2,
+        Holm p < 0.0001) and the other confirmatory comparison is shown equivalent (+0.60 pp, TOST p = 0.0005); scored 3.5
+        because both verdicts are clear-cut, but it holds for one dataset and one trunk.
+      R: Pinned uv.lock, committed code, plan pushed before the first tuning run (commit a202a88); one-command script; CIFAR-10
+        downloads automatically; 7.2 h of summed run time (about 2.8 h wall) on one consumer GPU, three parallel groups; no
+        clean-clone run and no third-party reproduction.
+      T: 'TRL 3: laboratory comparison on CIFAR-10 with a small CNN; no application.'
+      A: 'Practical gain: narrow; at about 3 000 head parameters the WHT + rank-1 head is 3.9 pp better than a low-rank head
+        but 1.1 pp below a dense head, so it is a usable small head only where head size matters, not a general improvement.'
+      C: Structured and low-rank layers, and efficient adapters, are an active topic (several 2025-2026 papers in the searches);
+        Walsh-Hadamard heads are a niche inside it.
+    search_queries:
+    - low-rank plus diagonal structured matrix layer Walsh-Hadamard transform neural network compared to Monarch low-rank
+      parameter-efficient
+    - low-rank plus diagonal structured weight matrix sum of low-rank and sparse or Hadamard parameterization efficiency

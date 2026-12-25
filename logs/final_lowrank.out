@@ -1,0 +1,10 @@
+lowrank 0 {'acc': 84.82, 'train_seconds': 160.6240572960087, 'diverged': False, 'final_loss': 0.31083282828330994}
+lowrank 1 {'acc': 84.18, 'train_seconds': 159.7105141980137, 'diverged': False, 'final_loss': 0.3492280840873718}
+lowrank 2 {'acc': 84.56, 'train_seconds': 160.5711711539916, 'diverged': False, 'final_loss': 0.29959943890571594}
+lowrank 3 {'acc': 84.73, 'train_seconds': 159.7733235899941, 'diverged': False, 'final_loss': 0.2781006991863251}
+lowrank 4 {'acc': 85.05, 'train_seconds': 153.16857839300064, 'diverged': False, 'final_loss': 0.3024454712867737}
+lowrank 5 {'acc': 84.7, 'train_seconds': 111.30156733001058, 'diverged': False, 'final_loss': 0.3134910464286804}
+lowrank 6 {'acc': 84.3, 'train_seconds': 151.0925187170069, 'diverged': False, 'final_loss': 0.2635868787765503}
+lowrank 7 {'acc': 84.94, 'train_seconds': 151.13814177799213, 'diverged': False, 'final_loss': 0.2820083200931549}
+lowrank 8 {'acc': 84.88, 'train_seconds': 151.1542337030114, 'diverged': False, 'final_loss': 0.21239592134952545}
+lowrank 9 {'acc': 84.16, 'train_seconds': 151.21478193499206, 'diverged': False, 'final_loss': 0.2835701107978821}

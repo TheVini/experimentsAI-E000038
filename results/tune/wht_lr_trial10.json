@@ -1,0 +1,13 @@
+{
+ "arm": "wht_lr",
+ "trial": 10,
+ "cfg": {
+  "lr": 0.0008054538295960127,
+  "weight_decay": 0.08412631543583238,
+  "head_init_mult": 0.21721022946428642
+ },
+ "acc": 85.18,
+ "train_seconds": 229.12027207600477,
+ "diverged": false,
+ "final_loss": 0.3045828342437744
+}

@@ -1,0 +1,20 @@
+# E000038. Equal tuning budget per arm: 12 random-search trials with INDEPENDENT draws per arm (own random stream), each trained 30 epochs (as long as
+# the final runs). Stage 1: all 12 trials, tuning seed 1000. Stage 2: the best 3 trials are re-run with tuning seeds 1001 and 1002 (own 45k/5k split each);
+# the winner has the best mean validation accuracy. Every arm tunes the same 3 hyperparameters (AdamW only).
+sampler_seed: 20261230
+n_trials: 12
+epochs_tune: 30
+epochs_final: 30
+tune_seeds: [1000, 1001, 1002]
+confirm_top: 3
+batch_size: 256
+lr:            {dist: loguniform, low: 3.0e-4, high: 1.0e-2}
+weight_decay:  {dist: loguniform, low: 1.0e-5, high: 1.0e-1}
+head_init_mult: {dist: loguniform, low: 0.1,    high: 3.0}
+final_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+arms:
+  dense:   "Linear(128,256)+BN+ReLU, Linear(256,256)+BN+ReLU (65 k head parameters, reference)"
+  wht:     "D2 H D1 (fixed WHT, learnable diagonals): 768 + 768 parameters per layer with bias"
+  lowrank: "Linear(d,3) -> Linear(3,d_out): 1408 + 1792 parameters"
+  wht_lr:  "WHT layer + rank-1 low-rank term in parallel: 1408 + 1536 parameters"
+  monarch: "Monarch layer, 16 blocks of 16x16 on zero-padded input: 8448 + 8448 parameters (cannot be matched to the others; larger reference)"

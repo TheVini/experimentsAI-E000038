@@ -1,0 +1,10 @@
+dense 0 {'acc': 89.93, 'train_seconds': 136.547993012995, 'diverged': False, 'final_loss': 0.1301557719707489}
+dense 1 {'acc': 89.84, 'train_seconds': 135.90126385100302, 'diverged': False, 'final_loss': 0.12644386291503906}
+dense 2 {'acc': 89.4, 'train_seconds': 136.3997538370022, 'diverged': False, 'final_loss': 0.15463897585868835}
+dense 3 {'acc': 89.42, 'train_seconds': 135.08603299000242, 'diverged': False, 'final_loss': 0.2083519697189331}
+dense 4 {'acc': 90.02, 'train_seconds': 98.34814022899081, 'diverged': False, 'final_loss': 0.1059228926897049}
+dense 5 {'acc': 89.46, 'train_seconds': 145.6666602750047, 'diverged': False, 'final_loss': 0.15096424520015717}
+dense 6 {'acc': 89.86, 'train_seconds': 145.80693836399587, 'diverged': False, 'final_loss': 0.12021369487047195}
+dense 7 {'acc': 89.6, 'train_seconds': 146.59756368098897, 'diverged': False, 'final_loss': 0.12834489345550537}
+dense 8 {'acc': 89.63, 'train_seconds': 145.75184238699148, 'diverged': False, 'final_loss': 0.12041176855564117}
+dense 9 {'acc': 89.53, 'train_seconds': 145.78381262600305, 'diverged': False, 'final_loss': 0.12413060665130615}

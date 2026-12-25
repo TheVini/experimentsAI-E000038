@@ -1,0 +1,13 @@
+{
+ "arm": "monarch",
+ "trial": 0,
+ "cfg": {
+  "lr": 0.0006889265721672228,
+  "weight_decay": 0.0365882231885968,
+  "head_init_mult": 0.14889811139077086
+ },
+ "acc": 85.54,
+ "train_seconds": 229.99031117500272,
+ "diverged": false,
+ "final_loss": 0.3131569027900696
+}

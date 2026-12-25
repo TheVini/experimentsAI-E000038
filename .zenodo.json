@@ -1,0 +1,20 @@
+{
+  "title": "E000038: Low-rank plus Walsh-Hadamard head against Walsh-Hadamard, low-rank, Monarch and dense heads on CIFAR-10",
+  "upload_type": "dataset",
+  "description": "Walsh-Hadamard (WHT) heads have about a thousand parameters per layer but trail a dense head by about 1 pp on CIFAR-10. We test whether adding a rank-1 term to the WHT layer (2 944 head parameters) closes the gap or beats a pure rank-3 low-rank head with 3 200 parameters, in a shared convolutional trunk trained for 30 epochs (10 seeds per arm, 12 independent tuning trials per arm). The WHT + rank-1 head beats the low-rank head by 3.92 pp (95% CI [+3.68, +4.16], Holm p < 0.0001) and is equivalent within 1 pp to the WHT-only head (+0.60 pp, TOST p = 0.0005); it stays 1.12 pp below the dense head, while a Monarch head with 8 448 parameters per layer is within 0.26 pp of it. The result is limited to one dataset and one trunk. Code in this record is released under the MIT License; text and results under CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Gomes de Barros, Vinicius",
+      "orcid": "0009-0008-5124-9603"
+    }
+  ],
+  "keywords": [
+    "Walsh-Hadamard",
+    "low-rank",
+    "Monarch",
+    "structured heads"
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "publication_date": "2026-12-25"
+}

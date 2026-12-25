@@ -1,0 +1,6 @@
+arm: lowrank
+head_init_mult: 0.35904513037790453
+lr: 0.007689716275720498
+val_acc_mean3: 84.92666666666666
+val_acc_seed1000: 84.32
+weight_decay: 0.020285511255286125
